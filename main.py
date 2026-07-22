@@ -8,10 +8,10 @@ X, y, _ = load_automobile_data("data/Automobile_data.csv")
 X = normalize(X)
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.3, random_state=42
+    X, y, test_size=0.2, random_state=42
 )
 
-model = KNN(k=15)
+model = KNN(k=10)
 model.fit(X_train, y_train)
 
 predictions, neighbors = model.predict(X_test)
