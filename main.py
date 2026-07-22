@@ -1,30 +1,26 @@
-
 import numpy as np
 from sklearn.model_selection import train_test_split
 from KNN import KNN
-from utils import load_data,normalize
+from utils import load_automobile_data, normalize
 
-X,y=load_data("data/Iris.csv")
+X, y, _ = load_automobile_data("data/Automobile_data.csv")
 
-X=normalize(X)
+X = normalize(X)
 
-X_train,X_test,y_train,y_test=train_test_split(
-    X,
-    y,
-    test_size=0.5,
-    random_state=1000000
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
 )
 
-model=KNN(k=9)
-model.fit(X_train,y_train)
+model = KNN(k=15)
+model.fit(X_train, y_train)
 
-prediction,neighbors=model.predict(X_test)
-accuracy=np.mean(prediction==y_test)
+predictions, neighbors = model.predict(X_test)
+accuracy = np.mean(predictions == y_test)
 
 for i in range(len(X_test)):
-    if prediction[i]!=y_test[i]:
+    if predictions[i]!=y_test[i]:
         print(f"\nWrong sample {i}")
-        print(f"Prediction: {prediction[i]}")
+        print(f"Prediction: {predictions[i]}")
         print(f"True: {y_test[i]}")
 
         idx,labels,distances=neighbors[i]
@@ -38,7 +34,3 @@ for i in range(len(X_test)):
             )
 
 print(f"Accuracy: {accuracy:.4f}")
-
-
-
-
